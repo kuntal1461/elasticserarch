@@ -2,12 +2,18 @@ package com.example.elasticsearch.elasticserarch;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
 @SpringBootApplication
-public class ElasticserarchApplication {
+public class ElasticserarchApplication extends SpringBootServletInitializer {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ElasticserarchApplication.class, args);
-	}
+    @Override
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder application) {
+        return application.sources(ElasticserarchApplication.class);
+    }
 
+    public static void main(String[] args) {
+        SpringApplication.run(ElasticserarchApplication.class, args);
+    }
 }
